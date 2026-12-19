@@ -5,12 +5,12 @@ Analisis Perbandingan Binary Search Iteratif dan Rekursif
 - Anggota:
   - Fadhlan Noor Fawwaz – 103022500108
   - Rahadi Mahardika Wiranggana - 103022530014
-  - [Nama] – [NIM]
+  - Achmad Fasha Hidayat - 103022500002
 
 2. Deskripsi Proyek
 Proyek ini merupakan aplikasi web sederhana untuk mencari destinasi wisata di Indonesia berdasarkan nilai rating.
 
-Aplikasi menggunakan dua metode Binary Search, yaitu **Iteratif** dan **Rekursif**. Kedua metode tersebut diterapkan untuk mencari dan membandingkan data rating destinasi wisata.
+Aplikasi menggunakan dua metode Binary Search, yaitu Iteratif dan Rekursif. Kedua metode tersebut diterapkan untuk mencari dan membandingkan data rating destinasi wisata.
 
 3. Dataset
 Dataset yang digunakan adalah *Indonesia Tourism Destination Dataset* dari Kaggle.
