@@ -1,1 +1,277 @@
 
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='Style.css') }}">
+
+    <title>Benchmark Binary Search</title>
+
+    <!-- Library untuk membuat grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="result benchmark-result">
+
+            <h1>Analisis Running Time</h1>
+
+            <p class="subtitle">
+                Perbandingan Binary Search Iteratif dan Rekursif
+            </p>
+
+
+            <!-- GRAFIK -->
+            <h2>Grafik Perbandingan Running Time</h2>
+
+            <div class="chart-container">
+
+                <canvas
+                    id="benchmarkChart"
+                    data-sizes='{{ sizes|tojson }}'
+                    data-iterative='{{ iterative_times|tojson }}'
+                    data-recursive='{{ recursive_times|tojson }}'>
+                </canvas>
+
+            </div>
+
+
+            <!-- TABEL BENCHMARK -->
+            <h2>Tabel Hasil Pengujian</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Ukuran Input (n)</th>
+                            <th>Iteratif (ms)</th>
+                            <th>Rekursif (ms)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in benchmark_results %}
+
+                        <tr>
+                            <td>
+                                {{ "{:,}".format(item.size) }}
+                            </td>
+
+                            <td>
+                                {{ "%.8f"|format(item.iterative) }}
+                            </td>
+
+                            <td>
+                                {{ "%.8f"|format(item.recursive) }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ANALISIS KOMPLEKSITAS -->
+            <h2>Analisis Kompleksitas Algoritma</h2>
+
+            <p>
+                <strong>Binary Search Iteratif:</strong>
+                memiliki kompleksitas waktu terbaik O(1),
+                rata-rata O(log n), dan terburuk O(log n).
+            </p>
+
+            <p>
+                <strong>Binary Search Rekursif:</strong>
+                memiliki kompleksitas waktu terbaik O(1),
+                rata-rata O(log n), dan terburuk O(log n).
+            </p>
+
+            <p>
+                Kedua algoritma memiliki kompleksitas waktu yang sama,
+                yaitu O(log n), karena setiap langkah membagi ruang
+                pencarian menjadi dua bagian.
+            </p>
+
+            <p>
+                Perbedaannya terletak pada cara implementasi.
+                Binary Search Iteratif menggunakan perulangan,
+                sedangkan Binary Search Rekursif menggunakan
+                pemanggilan fungsi secara berulang.
+            </p>
+
+            <h2>Keterangan Pengujian</h2>
+
+            <p>
+                Dataset asli memiliki jumlah destinasi yang terbatas.
+                Oleh karena itu, pengujian ukuran input hingga 100.000
+                menggunakan data sintetis yang dibentuk dari
+                pengulangan nilai rating dataset asli.
+            </p>
+
+            <p>
+                Data sintetis digunakan hanya untuk eksperimen
+                running time, bukan sebagai data destinasi wisata
+                pada hasil pencarian.
+            </p>
+
+
+            <!-- TOMBOL KEMBALI -->
+            <a href="{{ url_for('index') }}" class="back-button">
+                Kembali ke Pencarian
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPT GRAFIK -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const canvas = document.getElementById("benchmarkChart");
+
+            if (!canvas) {
+                console.error("Canvas grafik tidak ditemukan.");
+                return;
+            }
+
+            if (typeof Chart === "undefined") {
+                alert("Chart.js gagal dimuat. Periksa koneksi internet.");
+                return;
+            }
+
+            // Membaca data dari atribut HTML
+            const sizes = JSON.parse(canvas.dataset.sizes);
+
+            const iterativeTimes = JSON.parse(
+                canvas.dataset.iterative
+            );
+
+            const recursiveTimes = JSON.parse(
+                canvas.dataset.recursive
+            );
+
+            console.log("Ukuran input:", sizes);
+            console.log("Waktu iteratif:", iterativeTimes);
+            console.log("Waktu rekursif:", recursiveTimes);
+
+
+            // Membuat grafik
+            new Chart(canvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: sizes.map(value =>
+                        value.toLocaleString("id-ID")
+                    ),
+
+                    datasets: [
+
+                        {
+                            label: "Binary Search Iteratif",
+
+                            data: iterativeTimes,
+
+                            borderColor: "#173f35",
+
+                            backgroundColor: "rgba(23, 63, 53, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        },
+
+                        {
+                            label: "Binary Search Rekursif",
+
+                            data: recursiveTimes,
+
+                            borderColor: "#e09b38",
+
+                            backgroundColor: "rgba(224, 155, 56, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        intersect: false,
+                        mode: "index"
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            position: "bottom"
+                        },
+
+                        title: {
+                            display: true,
+                            text: "Running Time Berdasarkan Ukuran Input"
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Ukuran Input (n)"
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+
+                            title: {
+                                display: true,
+                                text: "Running Time (ms)"
+                            }
+                        }
+
+                    }
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
