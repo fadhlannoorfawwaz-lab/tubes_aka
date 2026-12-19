@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='Style.css') }}">
+
+    <title>Indonesia Tourism Search</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Pencarian Destinasi Wisata</h1>
+
+        <p class="subtitle">
+            Cari destinasi wisata berdasarkan rating
+        </p>
+
+
+        <!-- FORM PENCARIAN -->
+        <form method="POST">
+
+            <label for="Rating">
+                Masukkan Rating Destinasi
+            </label>
+
+            <input
+                type="number"
+                id="Rating"
+                name="Rating"
+                min="0"
+                max="5"
+                step="0.1"
+                value="{{ target if target is not none else '' }}"
+                placeholder="Contoh: 4.5"
+                required
+            >
+
+            <label for="method">
+                Algoritma Pencarian
+            </label>
+
+            <select name="method" id="method">
+
+                <option value="iterative"
+                    {% if method == 'iterative' %}selected{% endif %}>
+                    Binary Search Iteratif
+                </option>
+
+                <option value="recursive"
+                    {% if method == 'recursive' %}selected{% endif %}>
+                    Binary Search Rekursif
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Cari Destinasi
+            </button>
+
+        </form>
+
+
+        <!-- HASIL PENCARIAN -->
+        {% if results %}
+
+        <div class="result">
+
+            <h2>Hasil Pencarian</h2>
+
+            <p>
+                <strong>Rating Dicari:</strong> {{ target }}
+            </p>
+
+            <p>
+                <strong>Jumlah Destinasi:</strong>
+                {{ results|length }}
+            </p>
+
+            <p>
+                <strong>Algoritma:</strong>
+
+                {% if method == 'iterative' %}
+                    Binary Search Iteratif
+                {% elif method == 'recursive' %}
+                    Binary Search Rekursif
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Waktu Eksekusi:</strong>
+                {{ "%.6f"|format(execution_time) }} ms
+            </p>
+
+            <hr>
+
+            {% for place in results %}
+
+            <div class="destination">
+
+                <h3>
+                    {{ loop.index }}. {{ place["Place_Name"] }}
+                </h3>
+
+                <p>
+                    <strong>Kota:</strong> {{ place["City"] }}
+                </p>
+
+                <p>
+                    <strong>Rating:</strong> {{ place["Rating"] }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% elif error %}
+
+        <div class="result error">
+
+            <h2>Informasi</h2>
+
+            <p>{{ error }}</p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- BAGIAN BENCHMARK -->
+        <div class="benchmark-box">
+
+            <h2>Analisis Perbandingan Algoritma</h2>
+
+            <p>
+                Lakukan pengujian running time untuk membandingkan
+                Binary Search Iteratif dan Binary Search Rekursif
+                berdasarkan berbagai ukuran input.
+            </p>
+
+            <form action="{{ url_for('benchmark') }}" method="POST">
+
+                <button type="submit">
+                    Tampilkan Grafik Running Time
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
