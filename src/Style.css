@@ -1,0 +1,246 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #222;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            rgba(104, 167, 151, 0.75),
+            rgba(227, 227, 227, 0.65)
+        ),
+        url("images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 30px 15px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+h1 {
+    color: #173f35;
+    text-align: center;
+    margin: 0;
+}
+
+.subtitle {
+    color: #173f35;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    max-width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select, button {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+}
+
+input, select {
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #173f35;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #24594b;
+}
+
+.result {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 450px;
+    max-width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.result h2 {
+    color: #173f35;
+    text-align: center;
+}
+
+.destination {
+    padding: 12px;
+    margin-top: 12px;
+    border-left: 4px solid #24594b;
+    background: #f4f8f6;
+    border-radius: 5px;
+}
+
+.destination h3 {
+    color: #173f35;
+    margin-top: 0;
+}
+
+.destination p {
+    margin-bottom: 5px;
+}
+
+.error {
+    color: #a52a2a;
+}
+
+
+/* =====================================
+   BAGIAN BENCHMARK
+===================================== */
+
+.benchmark-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 450px;
+    max-width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.benchmark-box h2 {
+    color: #173f35;
+    text-align: center;
+}
+
+.benchmark-box p {
+    text-align: center;
+    line-height: 1.6;
+}
+
+.benchmark-result {
+    width: 850px;
+    max-width: 100%;
+}
+
+.benchmark-result h1 {
+    margin-bottom: 10px;
+}
+
+.benchmark-result h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #173f35;
+}
+
+.benchmark-result p {
+    line-height: 1.6;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    margin: 20px 0;
+    padding: 10px;
+    background: #fff;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #173f35;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f4f8f6;
+}
+
+.back-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #173f35;
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 30px;
+}
+
+.back-button:hover {
+    background: #24594b;
+}
+
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    form,
+    .result,
+    .benchmark-box,
+    .benchmark-result {
+        width: 100%;
+    }
+
+    .benchmark-result {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+}
