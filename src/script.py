@@ -6,11 +6,10 @@ import time
 app = Flask(__name__)
 
 
-# =====================================
-# 1. MEMBACA DATASET
-# =====================================
 
-df = pd.read_csv("../data/tourism.csv")
+# 1. MEMBACA DATASET
+
+df = pd.read_csv("tourism_with_id.csv")
 
 required_columns = ["Place_Name", "City", "Rating"]
 
@@ -23,10 +22,7 @@ df = df.dropna(subset=["Rating", "Place_Name", "City"])
 
 data = df.to_dict(orient="records")
 
-
-# =====================================
 # 2. MERGE SORT
-# =====================================
 
 def merge_sort(arr):
     if len(arr) <= 1:
@@ -62,10 +58,7 @@ def merge(left, right):
 # Mengurutkan data destinasi berdasarkan Rating
 sorted_data = merge_sort(data)
 
-
-# =====================================
 # 3. BINARY SEARCH ITERATIF
-# =====================================
 
 def binary_search_iterative(arr, target):
     left = 0
@@ -98,10 +91,7 @@ def binary_search_iterative(arr, target):
 
     return results
 
-
-# =====================================
 # 4. BINARY SEARCH REKURSIF
-# =====================================
 
 def binary_search_recursive(arr, target, left=0, right=None):
     if right is None:
@@ -149,10 +139,8 @@ def binary_search_recursive_all(arr, target):
 
     return results
 
-
-# =====================================
 # 5. BINARY SEARCH UNTUK BENCHMARK
-# =====================================
+
 # Bagian ini mengukur pencarian posisi data,
 # bukan proses mengambil semua data duplikat.
 
@@ -201,10 +189,7 @@ def benchmark_recursive(arr, target, left=0, right=None):
             arr, target, left, mid - 1
         )
 
-
-# =====================================
 # 6. MENGUKUR RUNNING TIME
-# =====================================
 
 def measure_benchmark(search_function, arr, target, repetitions=3000):
 
@@ -223,12 +208,7 @@ def measure_benchmark(search_function, arr, target, repetitions=3000):
     # Nanodetik ke milidetik
     return average_ns / 1_000_000
 
-
-
-
-# =====================================
 # 7. MENJALANKAN BENCHMARK
-# =====================================
 
 def run_benchmark():
 
@@ -348,12 +328,7 @@ def run_benchmark():
 
     return benchmark_results
 
-
-
-# =====================================
 # 8. ROUTE PENCARIAN DESTINASI
-# =====================================
-
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -413,13 +388,8 @@ def index():
         error=error,
         method=method
     )
-    
 
-
-# =====================================
 # 9. ROUTE HALAMAN BENCHMARK
-# =====================================
-
 
 @app.route("/benchmark", methods=["POST"])
 def benchmark():
@@ -431,11 +401,7 @@ def benchmark():
         benchmark_results=benchmark_results
     )
 
-
-
-# =====================================
 # 10. MENJALANKAN FLASK
-# =====================================
 
 if __name__ == "__main__":
     app.run(debug=True)
