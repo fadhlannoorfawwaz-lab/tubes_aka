@@ -25,7 +25,7 @@ data = df.to_dict(orient="records")
 
 
 # =====================================
-# 2. MERGE SORT
+# 2. MERGE SORT                
 # =====================================
 
 def merge_sort(arr):
