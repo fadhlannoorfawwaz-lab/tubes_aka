@@ -1,5 +1,4 @@
-
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,7 +10,6 @@
 
     <title>Benchmark Binary Search</title>
 
-    <!-- Library untuk membuat grafik -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -27,18 +25,14 @@
                 Perbandingan Binary Search Iteratif dan Rekursif
             </p>
 
+            {% if benchmark_results %}
 
             <!-- GRAFIK -->
             <h2>Grafik Perbandingan Running Time</h2>
 
             <div class="chart-container">
 
-                <canvas
-                    id="benchmarkChart"
-                    data-sizes='{{ sizes|tojson }}'
-                    data-iterative='{{ iterative_times|tojson }}'
-                    data-recursive='{{ recursive_times|tojson }}'>
-                </canvas>
+                <canvas id="benchmarkChart"></canvas>
 
             </div>
 
@@ -53,8 +47,10 @@
                     <thead>
                         <tr>
                             <th>Ukuran Input (n)</th>
-                            <th>Iteratif (ms)</th>
-                            <th>Rekursif (ms)</th>
+                            <th>Iteratif Berhasil (ms)</th>
+                            <th>Rekursif Berhasil (ms)</th>
+                            <th>Iteratif Gagal (ms)</th>
+                            <th>Rekursif Gagal (ms)</th>
                         </tr>
                     </thead>
 
@@ -63,16 +59,22 @@
                         {% for item in benchmark_results %}
 
                         <tr>
+                            <td>{{ "{:,}".format(item.size) }}</td>
+
                             <td>
-                                {{ "{:,}".format(item.size) }}
+                                {{ "%.8f"|format(item.iterative_success) }}
                             </td>
 
                             <td>
-                                {{ "%.8f"|format(item.iterative) }}
+                                {{ "%.8f"|format(item.recursive_success) }}
                             </td>
 
                             <td>
-                                {{ "%.8f"|format(item.recursive) }}
+                                {{ "%.8f"|format(item.iterative_unsuccessful) }}
+                            </td>
+
+                            <td>
+                                {{ "%.8f"|format(item.recursive_unsuccessful) }}
                             </td>
                         </tr>
 
@@ -90,14 +92,16 @@
 
             <p>
                 <strong>Binary Search Iteratif:</strong>
-                memiliki kompleksitas waktu terbaik O(1),
-                rata-rata O(log n), dan terburuk O(log n).
+                memiliki kompleksitas waktu O(log n) untuk pencarian
+                posisi pertama suatu nilai, baik pada kasus terbaik,
+                rata-rata, maupun terburuk pada implementasi ini.
             </p>
 
             <p>
                 <strong>Binary Search Rekursif:</strong>
-                memiliki kompleksitas waktu terbaik O(1),
-                rata-rata O(log n), dan terburuk O(log n).
+                memiliki kompleksitas waktu O(log n) untuk pencarian
+                posisi pertama suatu nilai, baik pada kasus terbaik,
+                rata-rata, maupun terburuk pada implementasi ini.
             </p>
 
             <p>
@@ -113,6 +117,8 @@
                 pemanggilan fungsi secara berulang.
             </p>
 
+
+            <!-- KETERANGAN PENGUJIAN -->
             <h2>Keterangan Pengujian</h2>
 
             <p>
@@ -128,6 +134,21 @@
                 pada hasil pencarian.
             </p>
 
+            <p>
+                Pengujian pencarian berhasil menggunakan lima target
+                yang diambil dari beberapa posisi data. Waktu yang
+                ditampilkan merupakan rata-rata pengukuran kelima
+                target tersebut. Pengujian pencarian gagal menggunakan
+                target yang tidak terdapat dalam data.
+            </p>
+
+
+            {% else %}
+
+            <p>Data benchmark tidak tersedia.</p>
+
+            {% endif %}
+
 
             <!-- TOMBOL KEMBALI -->
             <a href="{{ url_for('index') }}" class="back-button">
@@ -139,40 +160,49 @@
     </div>
 
 
+    {% if benchmark_results %}
+
+    <!-- DATA BENCHMARK DALAM FORMAT JSON -->
+    <script id="benchmark-data" type="application/json">
+        {{ benchmark_results | tojson }}
+    </script>
+
+
     <!-- SCRIPT GRAFIK -->
     <script>
 
         document.addEventListener("DOMContentLoaded", function () {
 
-            const canvas = document.getElementById("benchmarkChart");
-
-            if (!canvas) {
-                console.error("Canvas grafik tidak ditemukan.");
-                return;
-            }
-
-            if (typeof Chart === "undefined") {
-                alert("Chart.js gagal dimuat. Periksa koneksi internet.");
-                return;
-            }
-
-            // Membaca data dari atribut HTML
-            const sizes = JSON.parse(canvas.dataset.sizes);
-
-            const iterativeTimes = JSON.parse(
-                canvas.dataset.iterative
+            // Membaca data JSON dari HTML
+            const benchmarkData = JSON.parse(
+                document.getElementById("benchmark-data").textContent
             );
 
-            const recursiveTimes = JSON.parse(
-                canvas.dataset.recursive
+            // Mengambil data ukuran input
+            const sizes = benchmarkData.map(item => item.size);
+
+            // Mengambil waktu pencarian berhasil
+            const iterativeSuccess = benchmarkData.map(
+                item => item.iterative_success
             );
 
-            console.log("Ukuran input:", sizes);
-            console.log("Waktu iteratif:", iterativeTimes);
-            console.log("Waktu rekursif:", recursiveTimes);
+            const recursiveSuccess = benchmarkData.map(
+                item => item.recursive_success
+            );
+
+            // Mengambil waktu pencarian tidak berhasil
+            const iterativeUnsuccessful = benchmarkData.map(
+                item => item.iterative_unsuccessful
+            );
+
+            const recursiveUnsuccessful = benchmarkData.map(
+                item => item.recursive_unsuccessful
+            );
 
 
             // Membuat grafik
+            const canvas = document.getElementById("benchmarkChart");
+
             new Chart(canvas, {
 
                 type: "line",
@@ -186,9 +216,9 @@
                     datasets: [
 
                         {
-                            label: "Binary Search Iteratif",
+                            label: "Iteratif - Berhasil",
 
-                            data: iterativeTimes,
+                            data: iterativeSuccess,
 
                             borderColor: "#173f35",
 
@@ -202,13 +232,45 @@
                         },
 
                         {
-                            label: "Binary Search Rekursif",
+                            label: "Rekursif - Berhasil",
 
-                            data: recursiveTimes,
+                            data: recursiveSuccess,
 
                             borderColor: "#e09b38",
 
                             backgroundColor: "rgba(224, 155, 56, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        },
+
+                        {
+                            label: "Iteratif - Gagal",
+
+                            data: iterativeUnsuccessful,
+
+                            borderColor: "#2878b5",
+
+                            backgroundColor: "rgba(40, 120, 181, 0.12)",
+
+                            borderWidth: 3,
+
+                            pointRadius: 5,
+
+                            tension: 0.3
+                        },
+
+                        {
+                            label: "Rekursif - Gagal",
+
+                            data: recursiveUnsuccessful,
+
+                            borderColor: "#b33b3b",
+
+                            backgroundColor: "rgba(179, 59, 59, 0.12)",
 
                             borderWidth: 3,
 
@@ -273,5 +335,8 @@
 
     </script>
 
+    {% endif %}
+
 </body>
 </html>
+```
