@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -9,30 +8,27 @@ body {
     color: #222;
     min-height: 100vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     background:
         linear-gradient(
-            rgba(104, 167, 151, 0.75),
-            rgba(227, 227, 227, 0.65)
+            #68a797,
+            rgba(227, 227, 227, 0.45)
         ),
         url("images/background.jpg");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    padding: 30px 15px;
 }
 
 .container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
+    gap: 25px;
+
     width: 100%;
+    padding: 20px;
+    margin: 0 auto;
 }
 
 h1 {
@@ -44,10 +40,12 @@ h1 {
 .subtitle {
     color: #173f35;
     text-align: center;
-    margin: 0 0 10px;
+    margin: 0;
+    line-height: 1.5;
 }
 
-form {
+/* FORM PENCARIAN UTAMA */
+.container > form {
     background: white;
     padding: 30px;
     border-radius: 12px;
@@ -56,10 +54,15 @@ form {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
+/* FORM TOMBOL BENCHMARK */
+.benchmark-box form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    max-width: 100%;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 input, select, button {
@@ -68,11 +71,6 @@ input, select, button {
     margin-bottom: 20px;
     padding: 10px;
     width: 100%;
-    border-radius: 6px;
-}
-
-input, select {
-    border: 1px solid #ccc;
 }
 
 button {
@@ -80,18 +78,19 @@ button {
     color: white;
     border: none;
     cursor: pointer;
-    font-weight: bold;
+    border-radius: 6px;
 }
 
 button:hover {
     background: #24594b;
 }
 
+/* HASIL PENCARIAN (HALAMAN UTAMA) */
 .result {
     background: white;
-    padding: 25px;
+    padding: 20px;
     border-radius: 12px;
-    width: 450px;
+    width: 350px;
     max-width: 100%;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
@@ -122,18 +121,11 @@ button:hover {
     color: #a52a2a;
 }
 
-
-/* =====================================
-   BAGIAN BENCHMARK
-===================================== */
-
+/* BAGIAN BENCHMARK (HALAMAN UTAMA) */
 .benchmark-box {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    width: 450px;
-    max-width: 100%;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 1188px;
+    margin: 25px auto 0;
 }
 
 .benchmark-box h2 {
@@ -143,104 +135,128 @@ button:hover {
 
 .benchmark-box p {
     text-align: center;
-    line-height: 1.6;
 }
 
-.benchmark-result {
-    width: 850px;
-    max-width: 100%;
+/* =====================================
+   HALAMAN ANALISIS RUNNING TIME
+===================================== */
+
+/* Melebarkan container khusus halaman benchmark */
+.result.benchmark-result {
+    width: 100%;
+    max-width: 1050px;
+    padding: 35px;
+    margin: 0 auto;
 }
 
 .benchmark-result h1 {
     margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.benchmark-result .subtitle {
+    margin-bottom: 25px;
 }
 
 .benchmark-result h2 {
-    margin-top: 30px;
-    margin-bottom: 15px;
     color: #173f35;
+    text-align: center;
+    margin-top: 35px;
+    margin-bottom: 20px;
 }
 
 .benchmark-result p {
-    line-height: 1.6;
+    line-height: 1.7;
+    text-align: justify;
 }
 
+/* GRAFIK RUNNING TIME */
 .chart-container {
     position: relative;
     width: 100%;
-    height: 400px;
-    margin: 20px 0;
-    padding: 10px;
+    height: 420px;
+    margin: 20px auto 30px;
+    padding: 15px;
     background: #fff;
+    border-radius: 8px;
 }
 
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* TABEL HASIL PENGUJIAN */
 .table-container {
     width: 100%;
     overflow-x: auto;
+    margin: 20px 0;
 }
 
-table {
+.benchmark-result table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
+    margin-top: 10px;
     background: white;
 }
 
-th, td {
-    padding: 12px;
+.benchmark-result th,
+.benchmark-result td {
+    padding: 12px 16px;
     border: 1px solid #ddd;
     text-align: center;
 }
 
-th {
+.benchmark-result th {
     background: #173f35;
     color: white;
 }
 
-tr:nth-child(even) {
+.benchmark-result tr:nth-child(even) {
     background: #f4f8f6;
 }
 
+/* TOMBOL KEMBALI */
 .back-button {
     display: block;
+    width: 250px;
+    max-width: 100%;
     text-align: center;
     text-decoration: none;
     background: #173f35;
     color: white;
     padding: 12px;
     border-radius: 6px;
-    margin-top: 30px;
+    margin: 35px auto 0;
+    font-weight: bold;
 }
 
 .back-button:hover {
     background: #24594b;
 }
 
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .result.benchmark-result {
+        padding: 20px;
+    }
 
-@media (max-width: 600px) {
-
-    h1 {
+    .benchmark-result h1 {
         font-size: 24px;
     }
 
-    form,
-    .result,
-    .benchmark-box,
-    .benchmark-result {
-        width: 100%;
-    }
-
-    .benchmark-result {
-        padding: 18px;
+    .benchmark-result h2 {
+        font-size: 19px;
     }
 
     .chart-container {
         height: 300px;
+        padding: 5px;
     }
 
-    th, td {
-        padding: 8px;
+    .benchmark-result th,
+    .benchmark-result td {
+        padding: 8px 6px;
         font-size: 12px;
     }
-
 }
