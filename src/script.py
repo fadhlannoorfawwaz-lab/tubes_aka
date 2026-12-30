@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request
 import pandas as pd
 import time
@@ -224,6 +225,7 @@ def measure_benchmark(search_function, arr, target, repetitions=3000):
 
 
 
+
 # =====================================
 # 7. MENJALANKAN BENCHMARK
 # =====================================
@@ -232,8 +234,6 @@ def run_benchmark():
 
     input_sizes = [100, 1000, 5000, 10000, 50000, 100000]
 
-    # Mengambil rating dari dataset yang sudah diurutkan
-    # menggunakan Merge Sort manual
     original_ratings = [
         float(row["Rating"])
         for row in sorted_data
@@ -248,7 +248,7 @@ def run_benchmark():
 
         if size <= len(original_ratings):
 
-            # Sampling dari dataset asli
+            # Sampling sistematis dari dataset asli
             if size == 1:
                 test_data = [original_ratings[0]]
             else:
@@ -264,7 +264,7 @@ def run_benchmark():
 
         else:
 
-            # Duplikasi/bootstrap dari dataset asli
+            # Duplikasi data asli untuk memenuhi ukuran input
             copies = (
                 size + len(original_ratings) - 1
             ) // len(original_ratings)
@@ -275,27 +275,75 @@ def run_benchmark():
                 for _ in range(copies)
             ][:size]
 
-        # Target pencarian
-        target = test_data[len(test_data) // 2]
+        # Beberapa target yang tersebar dalam data
+        target_positions = [
+            0,
+            len(test_data) // 4,
+            len(test_data) // 2,
+            (3 * len(test_data)) // 4,
+            len(test_data) - 1
+        ]
 
-        # Benchmark Binary Search Iteratif
-        iterative_time = measure_benchmark(
-            benchmark_iterative,
-            test_data,
-            target
+        targets = [
+            test_data[position]
+            for position in target_positions
+        ]
+
+        # Mengukur rata-rata waktu pencarian berhasil
+        iterative_success_times = []
+        recursive_success_times = []
+
+        for target in targets:
+
+            iterative_time = measure_benchmark(
+                benchmark_iterative,
+                test_data,
+                target
+            )
+
+            recursive_time = measure_benchmark(
+                benchmark_recursive,
+                test_data,
+                target
+            )
+
+            iterative_success_times.append(iterative_time)
+            recursive_success_times.append(recursive_time)
+
+        average_iterative_success = (
+            sum(iterative_success_times)
+            / len(iterative_success_times)
         )
 
-        # Benchmark Binary Search Rekursif
-        recursive_time = measure_benchmark(
+        average_recursive_success = (
+            sum(recursive_success_times)
+            / len(recursive_success_times)
+        )
+
+        # Target yang dipastikan tidak ditemukan
+        missing_target = original_ratings[0] - 1
+
+        # Mengukur pencarian yang tidak berhasil
+        iterative_unsuccessful = measure_benchmark(
+            benchmark_iterative,
+            test_data,
+            missing_target
+        )
+
+        recursive_unsuccessful = measure_benchmark(
             benchmark_recursive,
             test_data,
-            target
+            missing_target
         )
 
         benchmark_results.append({
             "size": size,
-            "iterative": iterative_time,
-            "recursive": recursive_time
+
+            "iterative_success": average_iterative_success,
+            "recursive_success": average_recursive_success,
+
+            "iterative_unsuccessful": iterative_unsuccessful,
+            "recursive_unsuccessful": recursive_unsuccessful
         })
 
     return benchmark_results
@@ -305,6 +353,7 @@ def run_benchmark():
 # =====================================
 # 8. ROUTE PENCARIAN DESTINASI
 # =====================================
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -324,27 +373,34 @@ def index():
             if not 0 <= target <= 5:
                 raise ValueError
 
-            start_time = time.perf_counter()
-
-            if method == "iterative":
-                results = binary_search_iterative(
-                    sorted_data, target
-                )
-
-            elif method == "recursive":
-                results = binary_search_recursive_all(
-                    sorted_data, target
-                )
-
-            else:
+            # Validasi metode pencarian
+            if method not in ["iterative", "recursive"]:
                 error = "Metode pencarian tidak valid."
 
-            end_time = time.perf_counter()
+            else:
+                start_time = time.perf_counter()
 
-            execution_time = (end_time - start_time) * 1000
+                if method == "iterative":
+                    results = binary_search_iterative(
+                        sorted_data, target
+                    )
 
-            if not results and not error:
-                error = "Destinasi dengan rating tersebut tidak ditemukan."
+                else:
+                    results = binary_search_recursive_all(
+                        sorted_data, target
+                    )
+
+                end_time = time.perf_counter()
+
+                execution_time = (
+                    end_time - start_time
+                ) * 1000
+
+                if not results:
+                    error = (
+                        "Destinasi dengan rating tersebut "
+                        "tidak ditemukan."
+                    )
 
         except ValueError:
             error = "Masukkan rating yang valid antara 0 sampai 5."
@@ -357,36 +413,24 @@ def index():
         error=error,
         method=method
     )
+    
 
 
 # =====================================
 # 9. ROUTE HALAMAN BENCHMARK
 # =====================================
 
+
 @app.route("/benchmark", methods=["POST"])
 def benchmark():
 
     benchmark_results = run_benchmark()
 
-    sizes = [
-        item["size"] for item in benchmark_results
-    ]
-
-    iterative_times = [
-        item["iterative"] for item in benchmark_results
-    ]
-
-    recursive_times = [
-        item["recursive"] for item in benchmark_results
-    ]
-
     return render_template(
         "benchmark.html",
-        benchmark_results=benchmark_results,
-        sizes=sizes,
-        iterative_times=iterative_times,
-        recursive_times=recursive_times
+        benchmark_results=benchmark_results
     )
+
 
 
 # =====================================
