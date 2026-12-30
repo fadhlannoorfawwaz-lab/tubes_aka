@@ -224,6 +224,7 @@ def measure_benchmark(search_function, arr, target, repetitions=3000):
     return average_ns / 1_000_000
 
 
+
 # =====================================
 # 7. MENJALANKAN BENCHMARK
 # =====================================
@@ -232,9 +233,12 @@ def run_benchmark():
 
     input_sizes = [100, 1000, 5000, 10000, 50000, 100000]
 
-    original_ratings = sorted(
-        [float(row["Rating"]) for row in sorted_data]
-    )
+    # Mengambil rating dari dataset yang sudah diurutkan
+    # menggunakan Merge Sort manual
+    original_ratings = [
+        float(row["Rating"])
+        for row in sorted_data
+    ]
 
     if not original_ratings:
         return []
@@ -243,21 +247,46 @@ def run_benchmark():
 
     for size in input_sizes:
 
-        # Membentuk data eksperimen dari rating dataset asli
-        test_data = sorted(
-            original_ratings[i % len(original_ratings)]
-            for i in range(size)
-        )
+        if size <= len(original_ratings):
 
-        # Data sudah terurut karena sumbernya terurut
+            # Sampling dari dataset asli
+            if size == 1:
+                test_data = [original_ratings[0]]
+            else:
+                test_data = [
+                    original_ratings[
+                        round(
+                            i * (len(original_ratings) - 1)
+                            / (size - 1)
+                        )
+                    ]
+                    for i in range(size)
+                ]
+
+        else:
+
+            # Duplikasi/bootstrap dari dataset asli
+            copies = (
+                size + len(original_ratings) - 1
+            ) // len(original_ratings)
+
+            test_data = [
+                rating
+                for rating in original_ratings
+                for _ in range(copies)
+            ][:size]
+
+        # Target pencarian
         target = test_data[len(test_data) // 2]
 
+        # Benchmark Binary Search Iteratif
         iterative_time = measure_benchmark(
             benchmark_iterative,
             test_data,
             target
         )
 
+        # Benchmark Binary Search Rekursif
         recursive_time = measure_benchmark(
             benchmark_recursive,
             test_data,
@@ -271,6 +300,7 @@ def run_benchmark():
         })
 
     return benchmark_results
+
 
 
 # =====================================
