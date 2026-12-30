@@ -10,7 +10,7 @@ app = Flask(__name__)
 # 1. MEMBACA DATASET
 # =====================================
 
-df = pd.read_csv("tourism_with_id.csv")
+df = pd.read_csv("../data/tourism.csv")
 
 required_columns = ["Place_Name", "City", "Rating"]
 
