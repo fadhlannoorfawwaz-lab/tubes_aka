@@ -140,3 +140,27 @@ Indonesia-Tourism/
 11. Referensi
 - Kaggle. *Indonesia Tourism Destination Dataset*. https://www.kaggle.com/datasets/aprabowo/indonesia-tourism-destination
 - Cormen, T. H., et al. *Introduction to Algorithms*. MIT Press.
+
+12. Dokumentasi
+    - Dasbor
+      <img width="1908" height="922" alt="image" src="https://github.com/user-attachments/assets/f8ce161a-216c-4bc3-8f56-0fe65887018a" />
+    - Mencari destinasi wisata berdasarkan rating dengan binary search iteratif(4.5)
+      <img width="1901" height="916" alt="image" src="https://github.com/user-attachments/assets/e5440c54-f9d0-4943-855e-78491db223c4" />
+    - Mencari destinasi wisata berdasarkan rating dengan binary search rekursif(4.5)
+      <img width="1887" height="912" alt="image" src="https://github.com/user-attachments/assets/ad632c2c-83f2-47ab-a9f6-668da5759757" />
+    - Tombol untuk menampilkan grafik running time
+      <img width="1902" height="300" alt="image" src="https://github.com/user-attachments/assets/03b1a970-5b33-47ea-a115-fd2d5434888b" />
+    - Tampilan Analisis Running Time
+      <img width="1903" height="922" alt="image" src="https://github.com/user-attachments/assets/9cbf42ab-1370-4aaf-ba91-604c2ee9dd85" />
+    - Jika ingin melihat salah satu dari grafik algoritma, cukup untuk mengklik dari salah satu tombol berikut hingga tombol yang di klik menjadi tercoret
+      before:
+      <img width="190" height="65" alt="image" src="https://github.com/user-attachments/assets/5fc07105-305d-44d6-86ac-989f48b5d223" />
+      after:
+      <img width="212" height="78" alt="image" src="https://github.com/user-attachments/assets/fdaaf60b-86e9-4b30-8c9e-0a57ebf71ab1" />
+
+
+
+
+    
+
+
