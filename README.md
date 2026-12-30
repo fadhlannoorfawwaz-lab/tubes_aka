@@ -82,17 +82,17 @@ Pastikan Python sudah terpasang, kemudian ikuti langkah berikut:
 - Halaman Pencarian
 Menampilkan formulir untuk memasukkan rating dan memilih algoritma pencarian.
 
-![Halaman Pencarian](screenshots/halaman-pencarian.png)
+
 
 - Hasil Pencarian
 Menampilkan daftar destinasi wisata yang sesuai dengan rating yang dimasukkan.
 
-![Hasil Pencarian](screenshots/hasil-pencarian.png)
+
 
 - Grafik Perbandingan
 Menampilkan perbandingan waktu eksekusi Binary Search Iteratif dan Rekursif berdasarkan ukuran data.
 
-![Grafik Benchmark](screenshots/grafik-running-time.png)
+
 
 8. Pengujian dan Analisis
 
