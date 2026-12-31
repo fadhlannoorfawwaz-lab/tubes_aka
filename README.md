@@ -144,7 +144,8 @@ Analisis Perbandingan Binary Search Iteratif dan Rekursif
 
 11. Dokumentasi
     - Dasbor
-      <img width="1908" height="922" alt="image" src="https://github.com/user-attachments/assets/f8ce161a-216c-4bc3-8f56-0fe65887018a" />
+      <img width="1630" height="836" alt="image" src="https://github.com/user-attachments/assets/18c7044e-04b1-41cb-8973-de0edd883016" />
+
     - Mencari destinasi wisata berdasarkan rating dengan binary search iteratif(4.5)
       <img width="1901" height="916" alt="image" src="https://github.com/user-attachments/assets/e5440c54-f9d0-4943-855e-78491db223c4" />
     - Mencari destinasi wisata berdasarkan rating dengan binary search rekursif(4.5)
