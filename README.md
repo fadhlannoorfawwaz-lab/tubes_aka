@@ -145,11 +145,10 @@ Analisis Perbandingan Binary Search Iteratif dan Rekursif
 11. Dokumentasi
     - Dasbor
       <img width="1630" height="836" alt="image" src="https://github.com/user-attachments/assets/18c7044e-04b1-41cb-8973-de0edd883016" />
-
     - Mencari destinasi wisata berdasarkan rating dengan binary search iteratif(4.5)
-      <img width="1901" height="916" alt="image" src="https://github.com/user-attachments/assets/e5440c54-f9d0-4943-855e-78491db223c4" />
+      <img width="1280" height="882" alt="image" src="https://github.com/user-attachments/assets/178c1f79-d711-4ae6-a69f-7c1484931919" />
     - Mencari destinasi wisata berdasarkan rating dengan binary search rekursif(4.5)
-      <img width="1887" height="912" alt="image" src="https://github.com/user-attachments/assets/ad632c2c-83f2-47ab-a9f6-668da5759757" />
+      <img width="1211" height="887" alt="image" src="https://github.com/user-attachments/assets/921cb030-9c09-494e-9b6b-fe21b78d96f9" />
     - Tombol untuk menampilkan grafik running time
       <img width="1902" height="300" alt="image" src="https://github.com/user-attachments/assets/03b1a970-5b33-47ea-a115-fd2d5434888b" />
     - Tampilan Analisis Running Time
