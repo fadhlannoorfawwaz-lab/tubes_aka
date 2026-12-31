@@ -48,12 +48,13 @@ Analisis Perbandingan Binary Search Iteratif dan Rekursif
   - Kompleksitas terburuk: O(log n)
 
 5. Fitur Aplikasi
-  1. Memilih metode pencarian Iteratif atau Rekursif.
-  2. Memasukkan nilai rating yang ingin dicari.
-  3. Menampilkan destinasi wisata yang memiliki rating sesuai.
-  4. Menampilkan waktu eksekusi pencarian.
-  5. Membandingkan waktu eksekusi kedua algoritma melalui halaman benchmark.
-  6. Cara Menjalankan Aplikasi
+   - Memilih metode pencarian Iteratif atau Rekursif.
+   - Memasukkan nilai rating yang ingin dicari.
+   - Menampilkan destinasi wisata yang memiliki rating sesuai.
+   - Menampilkan waktu eksekusi pencarian.
+   - Membandingkan waktu eksekusi kedua algoritma melalui halaman benchmark.
+
+6. Cara Menjalankan Aplikasi
 
   Pastikan Python sudah terpasang, kemudian ikuti langkah berikut:
   
