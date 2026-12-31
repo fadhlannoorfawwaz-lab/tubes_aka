@@ -22,10 +22,7 @@ df = df.dropna(subset=["Rating", "Place_Name", "City"])
 
 data = df.to_dict(orient="records")
 
-
-# =====================================
-# 2. MERGE SORT                
-# =====================================
+# 2. MERGE SORT
 
 def merge_sort(arr):
     if len(arr) <= 1:
@@ -72,7 +69,8 @@ def binary_search_iterative(arr, target):
     while left <= right:
         mid = (left + right) // 2
         current = arr[mid]["Rating"]
-
+        
+        # Operasi Dasar
         if current == target:
             first_index = mid
             right = mid - 1
@@ -106,6 +104,7 @@ def binary_search_recursive(arr, target, left=0, right=None):
     mid = (left + right) // 2
     current = arr[mid]["Rating"]
 
+    # Operasi Dasar
     if current == target:
         first_index = binary_search_recursive(
             arr, target, left, mid - 1
@@ -156,7 +155,7 @@ def benchmark_iterative(arr, target):
         mid = (left + right) // 2
 
         if arr[mid] == target:
-            first_index = mid
+            first_index = id
             right = mid - 1
         elif arr[mid] < target:
             left = mid + 1
