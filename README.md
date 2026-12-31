@@ -62,37 +62,34 @@ Analisis Perbandingan Binary Search Iteratif dan Rekursif
   2. Buka folder proyek melalui terminal.
   3. Instal Flask:
   
-     ```bash
-     pip install flask
-     ```
-  
+     - pip install flask
+
   4. Jalankan aplikasi:
-  
-     ```bash
-     python app.py
-     ```
+
+     - python app.py
   
   5. Buka alamat berikut pada browser:
   
-     ```text
-     http://127.0.0.1:5000
-     ```
+     - http://127.0.0.1:5000
 
 6. Hasil Implementasi
 
   - Halaman Pencarian
   Menampilkan formulir untuk memasukkan rating dan memilih algoritma pencarian.
   
-  
+  <img width="1630" height="836" alt="Screenshot 2026-12-31 100319" src="https://github.com/user-attachments/assets/7c2bc03b-34f1-46b8-ae49-7e747b94856a" />
+
   
   - Hasil Pencarian
   Menampilkan daftar destinasi wisata yang sesuai dengan rating yang dimasukkan.
   
-  
+  <img width="1280" height="882" alt="Screenshot 2026-12-31 100520" src="https://github.com/user-attachments/assets/95494a7c-34bf-492f-972b-0f05cbc12d15" />
+
   
   - Grafik Perbandingan
   Menampilkan perbandingan waktu eksekusi Binary Search Iteratif dan Rekursif berdasarkan ukuran data.
 
+  <img width="1228" height="897" alt="Screenshot 2026-12-31 100936" src="https://github.com/user-attachments/assets/a4bb7d8b-be23-4e48-a8e2-77f8992ae0f6" />
 
 
 7. Pengujian dan Analisis
