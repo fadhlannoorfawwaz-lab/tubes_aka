@@ -150,14 +150,15 @@ Analisis Perbandingan Binary Search Iteratif dan Rekursif
     - Mencari destinasi wisata berdasarkan rating dengan binary search rekursif(4.5)
       <img width="1211" height="887" alt="image" src="https://github.com/user-attachments/assets/921cb030-9c09-494e-9b6b-fe21b78d96f9" />
     - Tombol untuk menampilkan grafik running time
-      <img width="1902" height="300" alt="image" src="https://github.com/user-attachments/assets/03b1a970-5b33-47ea-a115-fd2d5434888b" />
+      <img width="460" height="237" alt="image" src="https://github.com/user-attachments/assets/35a593d7-d649-4fac-8ae4-d964d9e9b189" />
     - Tampilan Analisis Running Time
-      <img width="1903" height="922" alt="image" src="https://github.com/user-attachments/assets/9cbf42ab-1370-4aaf-ba91-604c2ee9dd85" />
+      <img width="1228" height="897" alt="image" src="https://github.com/user-attachments/assets/cdb56d19-c80d-498b-9cb5-311006d046ac" />
     - Jika ingin melihat salah satu dari grafik algoritma, cukup untuk mengklik dari salah satu tombol berikut hingga tombol yang di klik menjadi tercoret
       before:
-      <img width="190" height="65" alt="image" src="https://github.com/user-attachments/assets/5fc07105-305d-44d6-86ac-989f48b5d223" />
+      <img width="1095" height="540" alt="image" src="https://github.com/user-attachments/assets/cdb9d215-9245-4dae-bcba-57ee7e2f3714" />
       after:
-      <img width="212" height="78" alt="image" src="https://github.com/user-attachments/assets/fdaaf60b-86e9-4b30-8c9e-0a57ebf71ab1" />
+      <img width="1165" height="540" alt="image" src="https://github.com/user-attachments/assets/0786dbb4-99a6-49f1-84fb-293f0c1da090" />
+
 
 
 
